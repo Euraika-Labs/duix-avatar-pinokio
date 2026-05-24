@@ -11,11 +11,11 @@ Launcher repository: [Euraika-Labs/duix-avatar-pinokio](https://github.com/Eurai
 - Enough free disk space for the Docker images. The upstream project notes that the full service download is large.
 - Pinokio's bundled Node/NPM and Git are used by the launcher.
 
-The upstream Compose files map data to `D:\duix_avatar_data` on Windows and `~/duix_avatar_data` on Linux. This launcher writes a Compose override so voice and face data stay under this Pinokio app's `data/` folder instead.
+The upstream Compose files map data to `D:\duix_avatar_data` on Windows and `~/duix_avatar_data` on Linux. This launcher patches the Electron client to honor `DUIX_AVATAR_DATA_DIR` and writes a Compose override so voice and face data stay under this Pinokio app's `data/` folder instead.
 
 ## Usage
 
-1. Click **Install**. This clones Duix Avatar into `app/`, installs Node dependencies, builds the Electron client, writes the Docker Compose override, and pulls the Docker images.
+1. Click **Install**. This clones Duix Avatar into `app/`, installs Node dependencies, builds the Electron client, writes the Docker Compose override, and pulls the Docker images. Docker image pulls are retried because the upstream images are large.
 2. Click **Start**. This starts the Docker services and opens the Duix Avatar Electron client.
 3. Use **Update** to pull the latest Duix Avatar source, reinstall/build the client, and pull updated images.
 4. Use **Reset App** to stop the Compose services and remove the cloned `app/` folder. The `data/` folder is kept.

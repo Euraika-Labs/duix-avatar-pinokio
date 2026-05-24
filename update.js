@@ -18,6 +18,12 @@ module.exports = {
     {
       method: "shell.run",
       params: {
+        message: "node scripts/patch-app-config.js"
+      }
+    },
+    {
+      method: "shell.run",
+      params: {
         path: "app",
         message: [
           "npm install",
@@ -34,8 +40,7 @@ module.exports = {
     {
       method: "shell.run",
       params: {
-        path: "app/deploy",
-        message: "docker compose -f {{platform === 'win32' ? 'docker-compose.yml' : 'docker-compose-linux.yml'}} -f docker-compose.pinokio.yml pull"
+        message: "node scripts/docker-compose.js pull"
       }
     }
   ]

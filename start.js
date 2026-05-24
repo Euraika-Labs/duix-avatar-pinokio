@@ -1,3 +1,5 @@
+const path = require("path")
+
 module.exports = {
   daemon: true,
   run: [
@@ -16,11 +18,7 @@ module.exports = {
     {
       method: "shell.run",
       params: {
-        path: "app/deploy",
-        message: [
-          "docker compose -f {{platform === 'win32' ? 'docker-compose.yml' : 'docker-compose-linux.yml'}} -f docker-compose.pinokio.yml up -d",
-          "docker compose -f {{platform === 'win32' ? 'docker-compose.yml' : 'docker-compose-linux.yml'}} -f docker-compose.pinokio.yml ps"
-        ]
+        message: "node scripts/docker-compose.js up"
       }
     },
     {
@@ -34,6 +32,9 @@ module.exports = {
     {
       method: "shell.run",
       params: {
+        env: {
+          DUIX_AVATAR_DATA_DIR: path.resolve(__dirname, "data")
+        },
         path: "app",
         message: "npm run start"
       }
