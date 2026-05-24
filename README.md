@@ -13,11 +13,13 @@ Launcher repository: [Euraika-Labs/duix-avatar-pinokio](https://github.com/Eurai
 
 The upstream Compose files map data to `D:\duix_avatar_data` on Windows and `~/duix_avatar_data` on Linux. This launcher patches the Electron client to honor `DUIX_AVATAR_DATA_DIR` and writes a Compose override so voice and face data stay under this Pinokio app's `data/` folder instead.
 
+The launcher also patches the Duix Avatar client to use English by default. This is applied during **Install**, **Update**, and **Start**, so existing local sessions are moved back to English automatically.
+
 ## Usage
 
-1. Click **Install**. This clones Duix Avatar into `app/`, installs Node dependencies, builds the Electron client, writes the Docker Compose override, and pulls the Docker images. Docker image pulls are retried because the upstream images are large.
-2. Click **Start**. This starts the Docker services and opens the Duix Avatar Electron client.
-3. Use **Update** to pull the latest Duix Avatar source, reinstall/build the client, and pull updated images.
+1. Click **Install**. This clones Duix Avatar into `app/`, patches the client for local data paths and English UI defaults, installs Node dependencies, builds the Electron client, writes the Docker Compose override, and pulls the Docker images. Docker image pulls are retried because the upstream images are large.
+2. Click **Start**. This reapplies the launcher patch, starts the Docker services, and opens the Duix Avatar Electron client.
+3. Use **Update** to pull the latest Duix Avatar source, reapply the launcher patch, reinstall/build the client, and pull updated images.
 4. Use **Reset App** to stop the Compose services and remove the cloned `app/` folder. The `data/` folder is kept.
 
 ## APIs

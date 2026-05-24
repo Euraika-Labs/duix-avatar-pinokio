@@ -12,6 +12,12 @@ module.exports = {
     {
       method: "shell.run",
       params: {
+        message: "node scripts/patch-app-config.js"
+      }
+    },
+    {
+      method: "shell.run",
+      params: {
         message: "node scripts/write-compose-override.js"
       }
     },
