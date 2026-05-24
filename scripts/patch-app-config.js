@@ -163,17 +163,37 @@ replaceInAppFile("src/renderer/src/views/home/components/worksList.vue", [
 ])
 
 replaceInAppFile("src/renderer/src/views/video-edit/VideoEditView.vue", [
+  { from: "text=\"\u52a0\u8f7d\u4e2d...\"", to: "text=\"Loading...\"" },
   { from: "\u521d\u59cb\u5316\u89c6\u9891\u7f16\u8f91\u9875\u9762\u5931\u8d25", to: "Failed to initialize video edit page" },
   { from: "\u67e5\u8be2\u6a21\u7279\u5217\u8868\u5931\u8d25", to: "Failed to load avatar list" },
   { from: "\u5408\u6210\u89c6\u9891\u5931\u8d25", to: "Video synthesis failed" }
 ])
 
+replaceInAppFile("src/renderer/src/components/menuLIst.vue", [
+  { from: "\u8d26\u53f7", to: "Account" }
+])
+
+replaceInAppFile("src/renderer/src/views/account/index.vue", [
+  { from: "\u8d26\u6237", to: "Account" }
+])
+
+replaceInAppFile("src/renderer/src/views/video-edit/header/HeaderView.vue", [
+  { from: "\u4fdd\u5b58", to: "Save" }
+])
+
+replaceInAppFile("src/renderer/src/views/video-edit/edit/EditListener.vue", [
+  { from: "\u672a\u627e\u5230\u97f3\u9891\u94fe\u63a5", to: "No audio link found" },
+  { from: "\u672a\u547d\u540d", to: "Untitled" }
+])
+
 replaceInAppFile("src/renderer/src/views/video-edit/edit/EditText.vue", [
+  { from: "\u8bf7\u9009\u62e9\u97f3\u8272", to: "Please select a voice" },
   { from: "\u6587\u672c\u8f6c\u97f3\u9891\u5931\u8d25", to: "Text-to-speech failed" },
   { from: "\u8bd5\u542c\u5931\u8d25", to: "Preview failed" }
 ])
 
 replaceInAppFile("src/renderer/src/views/video-edit/edit/EditTextSpeaker.vue", [
+  { from: "\u672a\u627e\u5230${speaker.name}\u7684\u97f3\u9891\u94fe\u63a5", to: "No audio link found for ${speaker.name}" },
   { from: "\u67e5\u8be2\u97f3\u8272\u5217\u8868\u5931\u8d25", to: "Failed to load voice list" }
 ])
 
