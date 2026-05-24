@@ -1,0 +1,15 @@
+{
+  "title": "Duix Avatar",
+  "description": "Offline digital human video synthesis and voice cloning using duixcom/Duix-Avatar, Docker, and an Electron client.",
+  "icon": "icon.svg",
+  "links": [{
+    "title": "Launcher GitHub",
+    "value": "https://github.com/euraika-labs/duix-avatar-pinokio"
+  }, {
+    "title": "Upstream GitHub",
+    "value": "https://github.com/duixcom/Duix-Avatar"
+  }, {
+    "title": "Duix",
+    "value": "https://duix.com"
+  }]
+}

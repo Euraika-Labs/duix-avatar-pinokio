@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Duix Avatar">
+  <defs>
+    <linearGradient id="g" x1="36" y1="26" x2="218" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22c55e"/>
+      <stop offset="0.5" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0b1220"/>
+  <path d="M128 32c38.7 0 70 31.3 70 70 0 24.3-12.4 45.8-31.2 58.4l17.2 34.5a8 8 0 0 1-7.2 11.6H79.2a8 8 0 0 1-7.2-11.6l17.2-34.5C70.4 147.8 58 126.3 58 102c0-38.7 31.3-70 70-70Z" fill="url(#g)"/>
+  <circle cx="104" cy="102" r="12" fill="#07111f"/>
+  <circle cx="152" cy="102" r="12" fill="#07111f"/>
+  <path d="M98 132c13.5 15.2 46.5 15.2 60 0" fill="none" stroke="#07111f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M77 211h102" stroke="#f8fafc" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+</svg>
