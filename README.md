@@ -2,7 +2,7 @@
 
 This Pinokio app installs and starts [duixcom/Duix-Avatar](https://github.com/duixcom/Duix-Avatar), an offline digital human video synthesis and voice cloning application. It runs the Duix Avatar Docker services and launches the Electron client from the local source checkout.
 
-Launcher repository: [euraika-labs/duix-avatar-pinokio](https://github.com/euraika-labs/duix-avatar-pinokio)
+Launcher repository: [Euraika-Labs/duix-avatar-pinokio](https://github.com/Euraika-Labs/duix-avatar-pinokio)
 
 ## Requirements
 
