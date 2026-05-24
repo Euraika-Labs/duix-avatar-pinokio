@@ -1,0 +1,14 @@
+{
+  "name": "euraika-avatar-studio-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-light local API backend for Euraika Avatar Studio.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

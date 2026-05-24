@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Euraika Avatar Studio</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="studio-shell">
+      <aside class="sidebar" aria-label="Studio navigation">
+        <a class="brand" href="#overview" aria-label="Euraika Avatar Studio home">
+          <span class="brand-mark" aria-hidden="true">EA</span>
+          <span>
+            <strong>Euraika</strong>
+            <small>Avatar Studio</small>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a href="#overview" class="nav-link active">Overview</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#assets" class="nav-link">Assets</a>
+          <a href="#consent" class="nav-link">Consent</a>
+          <a href="#profiles" class="nav-link">Profiles</a>
+          <a href="#render" class="nav-link">Render</a>
+        </nav>
+
+        <section class="privacy-note" aria-label="Local-first policy">
+          <span class="status-dot" id="privacyDot"></span>
+          <div>
+            <strong>Local-first workflow</strong>
+            <p>Files stay on this machine. Avatar and voice actions require confirmed rights and consent.</p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local authorized avatar production</p>
+            <h1>Euraika Avatar Studio</h1>
+          </div>
+          <div class="runtime" aria-live="polite">
+            <span class="runtime-pill" id="runtimeStatus">Checking runtime</span>
+            <button class="icon-button" id="refreshHealth" type="button" aria-label="Refresh health" title="Refresh health">Refresh</button>
+          </div>
+        </header>
+
+        <section class="hero-band" id="overview">
+          <div class="hero-copy">
+            <h2>Prepare consented avatars, voices, and renders from one local studio shell.</h2>
+            <p>Connect to the local API when it is available, or draft projects and workflow decisions in browser storage until the runtime is ready.</p>
+          </div>
+          <div class="health-grid" id="healthGrid" aria-label="Local service health"></div>
+        </section>
+
+        <section class="workflow-grid" aria-label="Studio workflow">
+          <form class="panel" id="projectForm">
+            <div class="panel-heading">
+              <span class="step">1</span>
+              <div>
+                <h2 id="projects">Create Project</h2>
+                <p>Name the local workspace and keep the first script draft attached.</p>
+              </div>
+            </div>
+            <label>
+              Project name
+              <input id="projectName" name="projectName" type="text" autocomplete="off" required placeholder="Product demo">
+            </label>
+            <label>
+              Script draft
+              <textarea id="projectScript" name="projectScript" rows="5" placeholder="Write the first approved script draft..."></textarea>
+            </label>
+            <button class="primary-action" type="submit">Create project</button>
+          </form>
+
+          <form class="panel" id="assetForm">
+            <div class="panel-heading">
+              <span class="step">2</span>
+              <div>
+                <h2 id="assets">Import Approved Asset</h2>
+                <p>Register a local path only after confirming the source is authorized.</p>
+              </div>
+            </div>
+            <label>
+              Source path
+              <input id="assetPath" name="assetPath" type="text" required placeholder="C:\media\approved-take.mp4">
+            </label>
+            <label>
+              Asset type
+              <select id="assetType" name="assetType">
+                <option value="avatar_video">Avatar video</option>
+                <option value="voice_audio">Voice audio</option>
+                <option value="render_audio">Render audio</option>
+                <option value="background_media">Background media</option>
+                <option value="consent_release">Consent release</option>
+              </select>
+            </label>
+            <label class="check-row">
+              <input id="rightsConfirmed" name="rightsConfirmed" type="checkbox" required>
+              <span>I confirm this asset is approved for this project.</span>
+            </label>
+            <button class="primary-action" type="submit">Import asset</button>
+          </form>
+
+          <form class="panel panel-wide" id="consentForm">
+            <div class="panel-heading">
+              <span class="step">3</span>
+              <div>
+                <h2 id="consent">Record Consent</h2>
+                <p>Capture who is represented, how the media may be used, and the source hash.</p>
+              </div>
+            </div>
+            <div class="two-column">
+              <label>
+                Subject name
+                <input id="subjectName" name="subjectName" type="text" required placeholder="Alex Morgan">
+              </label>
+              <label>
+                Subject role
+                <select id="subjectRole" name="subjectRole">
+                  <option value="self">Self</option>
+                  <option value="employee">Employee</option>
+                  <option value="contractor">Contractor</option>
+                  <option value="licensed_talent">Licensed talent</option>
+                </select>
+              </label>
+              <label>
+                Consent type
+                <select id="consentType" name="consentType">
+                  <option value="voice_and_likeness">Voice and likeness</option>
+                  <option value="likeness">Likeness</option>
+                  <option value="voice">Voice</option>
+                </select>
+              </label>
+              <label>
+                Source media hash
+                <input id="sourceHash" name="sourceHash" type="text" required placeholder="sha256:...">
+              </label>
+            </div>
+            <label>
+              Permitted uses
+              <textarea id="permittedUses" name="permittedUses" rows="4" required placeholder="Internal training videos and approved product demos only."></textarea>
+            </label>
+            <button class="primary-action" type="submit">Save consent record</button>
+          </form>
+
+          <form class="panel" id="avatarForm">
+            <div class="panel-heading">
+              <span class="step">4</span>
+              <div>
+                <h2 id="profiles">Avatar Profile</h2>
+                <p>Create a profile only from imported media with consent.</p>
+              </div>
+            </div>
+            <label>
+              Display name
+              <input id="avatarName" name="avatarName" type="text" required placeholder="Alex presenter">
+            </label>
+            <label>
+              Source asset ID
+              <input id="avatarAssetId" name="avatarAssetId" type="text" required placeholder="asset_...">
+            </label>
+            <label>
+              Consent record ID
+              <input id="avatarConsentId" name="avatarConsentId" type="text" required placeholder="consent_...">
+            </label>
+            <button class="primary-action" type="submit">Register avatar</button>
+          </form>
+
+          <form class="panel" id="voiceForm">
+            <div class="panel-heading">
+              <span class="step">5</span>
+              <div>
+                <h2>Voice Profile</h2>
+                <p>Prepare a consented reference voice for local rendering.</p>
+              </div>
+            </div>
+            <label>
+              Display name
+              <input id="voiceName" name="voiceName" type="text" required placeholder="Alex English voice">
+            </label>
+            <label>
+              Reference asset ID
+              <input id="voiceAssetId" name="voiceAssetId" type="text" required placeholder="asset_...">
+            </label>
+            <label>
+              Language
+              <input id="voiceLanguage" name="voiceLanguage" type="text" required value="en-US">
+            </label>
+            <label>
+              Consent record ID
+              <input id="voiceConsentId" name="voiceConsentId" type="text" required placeholder="consent_...">
+            </label>
+            <button class="primary-action" type="submit">Create voice</button>
+          </form>
+
+          <form class="panel panel-wide" id="renderForm">
+            <div class="panel-heading">
+              <span class="step">6</span>
+              <div>
+                <h2 id="render">Render Video</h2>
+                <p>Submit a render with explicit AI disclosure settings.</p>
+              </div>
+            </div>
+            <div class="two-column">
+              <label>
+                Project ID
+                <input id="renderProjectId" name="renderProjectId" type="text" required placeholder="project_...">
+              </label>
+              <label>
+                Avatar ID
+                <input id="renderAvatarId" name="renderAvatarId" type="text" required placeholder="avatar_...">
+              </label>
+              <label>
+                Voice ID
+                <input id="renderVoiceId" name="renderVoiceId" type="text" placeholder="voice_...">
+              </label>
+              <label>
+                Captions
+                <select id="captions" name="captions">
+                  <option value="sidecar_srt">Sidecar SRT</option>
+                  <option value="burned_in">Burned in</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Final script
+              <textarea id="renderScript" name="renderScript" rows="5" placeholder="Use the approved script for this render..."></textarea>
+            </label>
+            <div class="disclosure-row">
+              <label class="check-row">
+                <input id="visibleLabel" name="visibleLabel" type="checkbox">
+                <span>Visible AI label</span>
+              </label>
+              <label class="check-row">
+                <input id="metadataLabel" name="metadataLabel" type="checkbox" checked>
+                <span>Metadata AI label</span>
+              </label>
+            </div>
+            <button class="primary-action" type="submit">Queue render</button>
+          </form>
+        </section>
+
+        <section class="activity-layout" aria-label="Studio records">
+          <div class="panel">
+            <div class="panel-heading compact">
+              <h2>Local Records</h2>
+              <button class="secondary-action" id="reloadRecords" type="button">Reload</button>
+            </div>
+            <div class="record-list" id="recordList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading compact">
+              <h2>Activity</h2>
+              <button class="secondary-action" id="clearActivity" type="button">Clear</button>
+            </div>
+            <ol class="activity-log" id="activityLog" aria-live="polite"></ol>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

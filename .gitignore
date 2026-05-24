@@ -2,3 +2,9 @@ app/
 data/
 logs/
 *.log
+backend-data/
+backend/data/
+backend/node_modules/
+backend/.env
+backend/dist/
+backend/coverage/

@@ -1,6 +1,6 @@
 {
-  "title": "Duix Avatar",
-  "description": "Offline digital human video synthesis and voice cloning using duixcom/Duix-Avatar, Docker, and an Electron client.",
+  "title": "Euraika Avatar Studio",
+  "description": "Local-first AI avatar video studio powered by duixcom/Duix-Avatar, Docker, and a consent-aware browser studio.",
   "icon": "icon.svg",
   "links": [{
     "title": "Launcher GitHub",

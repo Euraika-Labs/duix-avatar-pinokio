@@ -1,0 +1,696 @@
+openapi: 3.1.0
+info:
+  title: Euraika Avatar Studio Local API
+  version: 0.1.0
+  summary: Local-first API contract for an authorized Duix-based avatar video studio.
+  description: >
+    This API wraps local Duix Avatar services and owns product concepts such as
+    projects, avatars, voices, consent records, render jobs, and export metadata.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://127.0.0.1:8791
+    description: Local development server
+security: []
+tags:
+  - name: Runtime
+    description: Local process, Docker, data path, and Duix service health.
+  - name: Projects
+    description: Local project records and script drafts.
+  - name: Assets
+    description: Rights-confirmed local media imports and Duix path mapping.
+  - name: Consent
+    description: Consent records for likeness and voice use.
+  - name: Avatars
+    description: Authorized avatar profiles.
+  - name: Voices
+    description: Authorized voice profiles and optional Duix preprocessing.
+  - name: Renders
+    description: Local avatar video render jobs.
+  - name: Jobs
+    description: Pollable asynchronous job records.
+paths:
+  /v1/health:
+    get:
+      tags: [Runtime]
+      summary: Check local runtime and Duix service health.
+      operationId: getHealth
+      responses:
+        "200":
+          description: Runtime health snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthSnapshot"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/projects:
+    get:
+      tags: [Projects]
+      summary: List local projects.
+      operationId: listProjects
+      responses:
+        "200":
+          description: Project list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    post:
+      tags: [Projects]
+      summary: Create a local project.
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProjectRequest"
+      responses:
+        "201":
+          description: Created project.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/projects/{projectId}:
+    get:
+      tags: [Projects]
+      summary: Get a local project.
+      operationId: getProject
+      parameters:
+        - $ref: "#/components/parameters/ProjectId"
+      responses:
+        "200":
+          description: Project.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/assets/import:
+    post:
+      tags: [Assets]
+      summary: Import an approved local asset into studio storage.
+      operationId: importAsset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImportAssetRequest"
+      responses:
+        "201":
+          description: Imported asset.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Asset"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/consent-records:
+    post:
+      tags: [Consent]
+      summary: Create a consent record for avatar or voice use.
+      operationId: createConsentRecord
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateConsentRecordRequest"
+      responses:
+        "201":
+          description: Consent record.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConsentRecord"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/avatars:
+    get:
+      tags: [Avatars]
+      summary: List authorized avatar profiles.
+      operationId: listAvatars
+      responses:
+        "200":
+          description: Avatar profile list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/AvatarProfile"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    post:
+      tags: [Avatars]
+      summary: Register an authorized avatar profile from imported media.
+      operationId: createAvatar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAvatarRequest"
+      responses:
+        "201":
+          description: Avatar profile.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvatarProfile"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/voices:
+    get:
+      tags: [Voices]
+      summary: List authorized voice profiles.
+      operationId: listVoices
+      responses:
+        "200":
+          description: Voice profile list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/VoiceProfile"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    post:
+      tags: [Voices]
+      summary: Create an authorized voice profile and optionally preprocess it through Duix.
+      operationId: createVoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVoiceRequest"
+      responses:
+        "201":
+          description: Voice profile. When preprocess_now is true, preprocess results or errors are stored on the profile and job list.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoiceProfile"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/renders:
+    post:
+      tags: [Renders]
+      summary: Create a video render job.
+      operationId: createRender
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRenderRequest"
+      responses:
+        "202":
+          description: Render job accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RenderJob"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/renders/{renderId}:
+    get:
+      tags: [Renders]
+      summary: Get render job status and output metadata.
+      operationId: getRender
+      parameters:
+        - name: renderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Render job.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RenderJob"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/jobs:
+    get:
+      tags: [Jobs]
+      summary: List local async jobs.
+      operationId: listJobs
+      responses:
+        "200":
+          description: Job list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Job"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /v1/jobs/{jobId}:
+    get:
+      tags: [Jobs]
+      summary: Get local async job status.
+      operationId: getJob
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Job status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  parameters:
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: The request was invalid or failed validation.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Requested resource was not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    HealthSnapshot:
+      type: object
+      required: [status, services, data_root]
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unhealthy]
+        data_root:
+          type: string
+        duix_data_root:
+          type: string
+        services:
+          type: object
+          required: [voice, asr, video, docker]
+          properties:
+            voice:
+              $ref: "#/components/schemas/ServiceHealth"
+            asr:
+              $ref: "#/components/schemas/ServiceHealth"
+            video:
+              $ref: "#/components/schemas/ServiceHealth"
+            docker:
+              $ref: "#/components/schemas/ServiceHealth"
+
+    ServiceHealth:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, unavailable, unknown]
+        url:
+          type: string
+        message:
+          type: string
+
+    Project:
+      type: object
+      required: [id, name, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        script:
+          type: string
+        selected_avatar_id:
+          type: string
+        selected_voice_id:
+          type: string
+        render_settings:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CreateProjectRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        script:
+          type: string
+
+    ImportAssetRequest:
+      type: object
+      required: [source_path, asset_type, rights_confirmed]
+      properties:
+        source_path:
+          type: string
+        asset_type:
+          type: string
+          enum: [avatar_video, voice_audio, render_audio, background_media, consent_release]
+        project_id:
+          type: string
+        copy_into_workspace:
+          type: boolean
+          default: true
+        rights_confirmed:
+          type: boolean
+          const: true
+
+    Asset:
+      type: object
+      required: [id, asset_type, host_path, source_hash, created_at]
+      properties:
+        id:
+          type: string
+        project_id:
+          type: string
+        asset_type:
+          type: string
+        host_path:
+          type: string
+        container_path:
+          type: string
+          description: Absolute container path for files copied into Duix-mounted folders.
+        duix_path:
+          type: string
+          description: Service-local path passed to Duix APIs.
+        source_hash:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    CreateConsentRecordRequest:
+      type: object
+      required: [subject_name, consent_type, permitted_uses, source_media_hash]
+      properties:
+        subject_name:
+          type: string
+        subject_role:
+          type: string
+          enum: [self, employee, contractor, licensed_talent]
+        consent_type:
+          type: string
+          enum: [voice, likeness, voice_and_likeness]
+        permitted_uses:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        source_media_hash:
+          type: string
+        signed_release_asset_id:
+          type: string
+        notes:
+          type: string
+
+    ConsentRecord:
+      allOf:
+        - $ref: "#/components/schemas/CreateConsentRecordRequest"
+        - type: object
+          required: [id, status, created_at]
+          properties:
+            id:
+              type: string
+            status:
+              type: string
+              enum: [active, expired, revoked]
+            revoked_at:
+              type: string
+              format: date-time
+            created_at:
+              type: string
+              format: date-time
+
+    CreateAvatarRequest:
+      type: object
+      required: [display_name, source_asset_id, consent_record_id]
+      properties:
+        display_name:
+          type: string
+        source_asset_id:
+          type: string
+        consent_record_id:
+          type: string
+        notes:
+          type: string
+
+    AvatarProfile:
+      type: object
+      required: [id, display_name, source_asset_id, consent_record_id, created_at]
+      properties:
+        id:
+          type: string
+        display_name:
+          type: string
+        source_asset_id:
+          type: string
+        consent_record_id:
+          type: string
+        thumbnail_path:
+          type: string
+        duix_model_path:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    CreateVoiceRequest:
+      type: object
+      required: [display_name, reference_asset_id, language, consent_record_id]
+      properties:
+        display_name:
+          type: string
+        reference_asset_id:
+          type: string
+        language:
+          type: string
+        reference_text:
+          type: string
+        consent_record_id:
+          type: string
+        preprocess_now:
+          type: boolean
+          default: false
+
+    VoiceProfile:
+      type: object
+      required: [id, display_name, reference_asset_id, language, consent_record_id, created_at]
+      properties:
+        id:
+          type: string
+        display_name:
+          type: string
+        reference_asset_id:
+          type: string
+        language:
+          type: string
+        reference_text:
+          type: string
+        consent_record_id:
+          type: string
+        duix_asr_audio_url:
+          type: string
+        duix_reference_audio_text:
+          type: string
+        preprocess_status:
+          type: string
+          enum: [not_started, ready, failed]
+        raw_diagnostics:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+
+    CreateRenderRequest:
+      type: object
+      required: [project_id, avatar_id, disclosure]
+      description: >
+        Provide either an uploaded render_audio asset, or a preprocessed voice_id
+        plus a script/project script so the backend can generate audio before
+        submitting the Duix lip-sync render.
+      properties:
+        project_id:
+          type: string
+        avatar_id:
+          type: string
+        voice_id:
+          type: string
+        script:
+          type: string
+        audio_asset_id:
+          type: string
+        disclosure:
+          $ref: "#/components/schemas/DisclosureSettings"
+        output:
+          type: object
+          properties:
+            format:
+              type: string
+              enum: [mp4]
+              default: mp4
+            captions:
+              type: string
+              enum: [none, sidecar_srt, burned_in]
+              default: sidecar_srt
+
+    DisclosureSettings:
+      type: object
+      required: [ai_generated]
+      properties:
+        ai_generated:
+          type: boolean
+          const: true
+        visible_label:
+          type: boolean
+          default: false
+        metadata_label:
+          type: boolean
+          default: true
+
+    RenderJob:
+      type: object
+      required: [id, project_id, avatar_id, status, created_at]
+      properties:
+        id:
+          type: string
+        project_id:
+          type: string
+        avatar_id:
+          type: string
+        voice_id:
+          type: string
+        status:
+          type: string
+          enum: [queued, preprocessing_voice, generating_audio, submitting_video, rendering, succeeded, failed, canceled, unknown]
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        duix_task_code:
+          type: string
+        output_path:
+          type: string
+        caption_path:
+          type: string
+        metadata_path:
+          type: string
+        error_message:
+          type: string
+        raw_diagnostics:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+
+    Job:
+      type: object
+      required: [id, type, status, created_at]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, succeeded, failed, canceled, unknown]
+        resource_type:
+          type: string
+          enum: [voice, render, asset, runtime]
+        resource_id:
+          type: string
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        error_message:
+          type: string
+        raw_diagnostics:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
